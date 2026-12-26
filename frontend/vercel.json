@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "https://campusdrive-api-i4u2.onrender.com/api/$1",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": { "key": "origin" }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": { "key": "referer" }
+        }
+      ]
+    },
+    {
+      "src": "/s/(.*)",
+      "dest": "https://campusdrive-api-i4u2.onrender.com/s/$1",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": { "key": "origin" }
+        },
+        {
+          "type": "request.headers",
+          "op": "delete",
+          "target": { "key": "referer" }
+        }
+      ]
+    },
+    {
+      "src": "/health",
+      "dest": "https://campusdrive-api-i4u2.onrender.com/health"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
